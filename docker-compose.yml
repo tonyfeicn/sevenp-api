@@ -1,0 +1,19 @@
+version: '3.9'
+
+services:
+  sevenp-api:
+    build: .
+    container_name: sevenp-api
+    ports:
+      - "8001:8001"
+    environment:
+      - SEVENP_API_KEYS=${SEVENP_API_KEYS}
+      - SEVENP_API_KEY_HEADER=${SEVENP_API_KEY_HEADER:-X-API-Key}
+      - SEVENP_LLM_API_KEY=${SEVENP_LLM_API_KEY}
+      - SEVENP_LLM_BASE_URL=${SEVENP_LLM_BASE_URL}
+      - SEVENP_LLM_MODEL=${SEVENP_LLM_MODEL}
+      - SEVENP_REQUIRE_AUTH=${SEVENP_REQUIRE_AUTH:-true}
+      - SEVENP_RATE_LIMIT_PER_MINUTE=${SEVENP_RATE_LIMIT_PER_MINUTE:-100}
+      - SEVENP_PORT=8001
+      - UVICORN_WORKERS=${UVICORN_WORKERS:-2}
+    restart: unless-stopped

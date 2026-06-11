@@ -1,0 +1,32 @@
+diff --git a/tools/sevenp_api_server.py b/tools/sevenp_api_server.py
+--- a/tools/sevenp_api_server.py
++++ b/tools/sevenp_api_server.py
+@@
+     if request.url.path in EXEMPT_PATHS or request.url.path.startswith("/docs") or request.url.path.startswith("/redoc"):
+         return await call_next(request)
+-
+-    get_api_key(request)
+-    record_rate_limit(request)
+-    response = await call_next(request)
+-    return response
++
++    try:
++        get_api_key(request)
++        record_rate_limit(request)
++    except HTTPException as exc:
++        return make_error_response(exc.status_code, str(exc.detail), detail={})
++
++    response = await call_next(request)
++    return response
+diff --git a/tests/test_7p.py b/tests/test_7p.py
+--- a/tests/test_7p.py
++++ b/tests/test_7p.py
+@@
+-    def test_analyze_custom_problems(self):
++    def test_analyze_custom_problems(self, client):
+@@
+-    def test_analyze_invalid_industry(self):
++    def test_analyze_invalid_industry(self, client):
+@@
+-    def test_analyze_problem_too_long(self):
++    def test_analyze_problem_too_long(self, client):
